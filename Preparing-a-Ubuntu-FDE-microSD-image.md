@@ -499,3 +499,12 @@ information regarding this step is
 Remember, that without this procedure, your bootloader only accepts uImages
 signed with your key, but nothing prevents someone with access to your microSD
 card to overwrite the bootloader and make it more friendly...
+
+In the meantime, you can compare the checksum of your bootloader with the
+original image you flashed with ```dd``` earlier (the size might change):
+
+```
+dd if=/dev/mmcblk0 of=boot bs=1 count=355328 skip=1024
+md5sum boot
+sha256sum boot
+```
